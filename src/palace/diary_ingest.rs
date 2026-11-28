@@ -573,7 +573,7 @@ fn diary_ingest_parse_sections(text: &str) -> Vec<(String, String)> {
                 sections.push((current_header, current_body.trim_end().to_string()));
             }
             current_header = stripped.to_string();
-            current_body = String::new();
+            current_body.clear();
         } else {
             current_body.push_str(line);
             current_body.push('\n');

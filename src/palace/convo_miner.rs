@@ -1092,19 +1092,19 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"convo.txt".to_string()),
+            names.iter().any(|item| item == "convo.txt"),
             "txt must be collected"
         );
         assert!(
-            names.contains(&"convo.md".to_string()),
+            names.iter().any(|item| item == "convo.md"),
             "md must be collected"
         );
         assert!(
-            !names.contains(&"session.meta.json".to_string()),
+            !names.iter().any(|item| item == "session.meta.json"),
             "meta.json must be excluded — it is Claude Code session metadata, not a transcript"
         );
         assert!(
-            !names.contains(&"image.png".to_string()),
+            !names.iter().any(|item| item == "image.png"),
             "png must be excluded — not a supported conversation extension"
         );
         assert_eq!(names.len(), 2, "exactly two valid files must be collected");
@@ -1146,11 +1146,11 @@ mod tests {
             "only the top-level valid.txt must be collected"
         );
         assert!(
-            !names.contains(&"result.txt".to_string()),
+            !names.iter().any(|item| item == "result.txt"),
             "files in tool-results must be excluded — not conversation transcripts"
         );
         assert!(
-            !names.contains(&"note.md".to_string()),
+            !names.iter().any(|item| item == "note.md"),
             "files in memory must be excluded — not conversation transcripts"
         );
     }
@@ -1880,11 +1880,11 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"valid_convo.txt".to_string()),
+            names.iter().any(|item| item == "valid_convo.txt"),
             "top-level valid file must be collected"
         );
         assert!(
-            !names.contains(&"package.txt".to_string()),
+            !names.iter().any(|item| item == "package.txt"),
             "files inside node_modules must be excluded"
         );
     }
@@ -1945,11 +1945,11 @@ mod tests {
 
         // The real file must be collected; the symlink must not be.
         assert!(
-            names.contains(&"real.txt".to_string()),
+            names.iter().any(|item| item == "real.txt"),
             "real file must be collected"
         );
         assert!(
-            !names.contains(&"link.txt".to_string()),
+            !names.iter().any(|item| item == "link.txt"),
             "symlink must be skipped — prevents following links to dangerous targets"
         );
     }

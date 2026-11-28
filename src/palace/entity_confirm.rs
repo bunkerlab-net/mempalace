@@ -203,9 +203,9 @@ mod tests {
             vec![make_entity("myproject", "project", 0.95)],
         );
         let confirmed = confirm_entities(&detected, true);
-        assert!(confirmed.people.contains(&"Alice".to_string()));
-        assert!(confirmed.people.contains(&"Bob".to_string()));
-        assert!(confirmed.projects.contains(&"myproject".to_string()));
+        assert!(confirmed.people.iter().any(|item| item == "Alice"));
+        assert!(confirmed.people.iter().any(|item| item == "Bob"));
+        assert!(confirmed.projects.iter().any(|item| item == "myproject"));
         assert_eq!(confirmed.people.len(), 2);
     }
 
@@ -316,15 +316,15 @@ mod tests {
         let confirmed = confirm_entities(&detected, false);
         // EOF stdin → empty response → all above-threshold entities accepted.
         assert!(
-            confirmed.people.contains(&"Alice".to_string()),
+            confirmed.people.iter().any(|item| item == "Alice"),
             "above-threshold person must be accepted on EOF stdin"
         );
         assert!(
-            !confirmed.people.contains(&"LowConf".to_string()),
+            !confirmed.people.iter().any(|item| item == "LowConf"),
             "below-threshold person must be skipped"
         );
         assert!(
-            confirmed.projects.contains(&"mylib".to_string()),
+            confirmed.projects.iter().any(|item| item == "mylib"),
             "above-threshold project must be accepted on EOF stdin"
         );
     }
@@ -371,11 +371,12 @@ mod tests {
             2,
             "both topics must pass through verbatim"
         );
-        assert!(confirmed.topics.contains(&"async_rust".to_string()));
+        assert!(confirmed.topics.iter().any(|item| item == "async_rust"));
         assert!(
             confirmed
                 .topics
-                .contains(&"distributed_systems".to_string())
+                .iter()
+                .any(|item| item == "distributed_systems")
         );
         // Pair assertion: topics are not duplicated into people/projects.
         assert_eq!(confirmed.people, [] as [String; 0]);

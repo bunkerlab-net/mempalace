@@ -874,8 +874,8 @@ mod tests {
             );
             let topics = &result["my_proj"];
             assert_eq!(topics.len(), 2);
-            assert!(topics.contains(&"Rust".to_string()));
-            assert!(topics.contains(&"Async".to_string()));
+            assert!(topics.iter().any(|item| item == "Rust"));
+            assert!(topics.iter().any(|item| item == "Async"));
         });
     }
 
@@ -901,11 +901,11 @@ mod tests {
                 "case-insensitive dedup must collapse Rust/rust to one entry"
             );
             // First-seen casing wins for the collision (Rust before rust).
-            assert!(topics.contains(&"Rust".to_string()));
-            assert!(topics.contains(&"Async".to_string()));
-            assert!(topics.contains(&"WebAssembly".to_string()));
+            assert!(topics.iter().any(|item| item == "Rust"));
+            assert!(topics.iter().any(|item| item == "Async"));
+            assert!(topics.iter().any(|item| item == "WebAssembly"));
             assert!(
-                !topics.contains(&"rust".to_string()),
+                !topics.iter().any(|item| item == "rust"),
                 "second-seen casing must be dropped"
             );
         });
@@ -925,10 +925,13 @@ mod tests {
             assert!(result.contains_key("wing_frontend"), "wing must be present");
             let topics = &result["wing_frontend"];
             assert!(
-                topics.contains(&"Angular".to_string()),
+                topics.iter().any(|item| item == "Angular"),
                 "Angular must be present"
             );
-            assert!(topics.contains(&"Vue".to_string()), "Vue must be present");
+            assert!(
+                topics.iter().any(|item| item == "Vue"),
+                "Vue must be present"
+            );
         });
     }
 }

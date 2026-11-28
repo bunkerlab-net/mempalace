@@ -1222,11 +1222,11 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"main.rs".to_string()),
+            names.iter().any(|item| item == "main.rs"),
             "Should find .rs files"
         );
         assert!(
-            names.contains(&"notes.txt".to_string()),
+            names.iter().any(|item| item == "notes.txt"),
             "Should find .txt files"
         );
     }
@@ -1270,11 +1270,11 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"app.rs".to_string()),
+            names.iter().any(|item| item == "app.rs"),
             "Non-ignored .rs should be found"
         );
         assert!(
-            !names.contains(&"ignored.rs".to_string()),
+            !names.iter().any(|item| item == "ignored.rs"),
             "Gitignored file should be excluded"
         );
     }
@@ -1316,11 +1316,11 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"app.rs".to_string()),
+            names.iter().any(|item| item == "app.rs"),
             "Non-ignored .rs should be found"
         );
         assert!(
-            names.contains(&"ignored.rs".to_string()),
+            names.iter().any(|item| item == "ignored.rs"),
             "With respect_gitignore=false, gitignored file should be included"
         );
     }
@@ -1348,7 +1348,7 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"index.js".to_string()),
+            names.iter().any(|item| item == "index.js"),
             "Top-level .js should be found"
         );
         assert!(
@@ -1498,11 +1498,11 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"code.rs".to_string()),
+            names.iter().any(|item| item == "code.rs"),
             "Readable extension should be found"
         );
         assert!(
-            !names.contains(&"image.png".to_string()),
+            !names.iter().any(|item| item == "image.png"),
             "Non-readable extension should be excluded"
         );
     }
@@ -2017,12 +2017,12 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"main.rs".to_string()),
+            names.iter().any(|item| item == "main.rs"),
             "main.rs must appear"
         );
         // Pair assertion: the file inside node_modules must be excluded.
         assert!(
-            !names.contains(&"index.js".to_string()),
+            !names.iter().any(|item| item == "index.js"),
             "node_modules/index.js must be excluded by skip-dir component check"
         );
     }
@@ -2054,12 +2054,12 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"code.rs".to_string()),
+            names.iter().any(|item| item == "code.rs"),
             "code.rs must appear"
         );
         // Pair assertion: Makefile (no extension) must be excluded.
         assert!(
-            !names.contains(&"Makefile".to_string()),
+            !names.iter().any(|item| item == "Makefile"),
             "Makefile without extension must be skipped"
         );
     }
@@ -2370,15 +2370,15 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"main.rs".to_string()),
+            names.iter().any(|item| item == "main.rs"),
             "main.rs must be found"
         );
         assert!(
-            names.contains(&"notes.md".to_string()),
+            names.iter().any(|item| item == "notes.md"),
             "notes.md must be found"
         );
         assert!(
-            names.contains(&"helper.py".to_string()),
+            names.iter().any(|item| item == "helper.py"),
             "helper.py must be found"
         );
     }
@@ -2477,11 +2477,11 @@ mod tests {
             .collect();
 
         assert!(
-            names.contains(&"real.rs".to_string()),
+            names.iter().any(|item| item == "real.rs"),
             "real file must be collected"
         );
         assert!(
-            !names.contains(&"link.rs".to_string()),
+            !names.iter().any(|item| item == "link.rs"),
             "symlink must be skipped by walk_dir"
         );
     }

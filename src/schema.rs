@@ -197,27 +197,27 @@ pub async fn ensure_schema(connection: &Connection) -> Result<()> {
         .filter_map(|row| row.get::<String>(0).ok())
         .collect();
     assert!(
-        table_names.contains(&"drawers".to_string()),
+        table_names.iter().any(|item| item == "drawers"),
         "drawers table must exist"
     );
     assert!(
-        table_names.contains(&"drawer_words".to_string()),
+        table_names.iter().any(|item| item == "drawer_words"),
         "drawer_words table must exist"
     );
     assert!(
-        table_names.contains(&"entities".to_string()),
+        table_names.iter().any(|item| item == "entities"),
         "entities table must exist"
     );
     assert!(
-        table_names.contains(&"triples".to_string()),
+        table_names.iter().any(|item| item == "triples"),
         "triples table must exist"
     );
     assert!(
-        table_names.contains(&"compressed".to_string()),
+        table_names.iter().any(|item| item == "compressed"),
         "compressed table must exist"
     );
     assert!(
-        table_names.contains(&"explicit_tunnels".to_string()),
+        table_names.iter().any(|item| item == "explicit_tunnels"),
         "explicit_tunnels table must exist"
     );
 
@@ -259,7 +259,7 @@ mod tests {
         // All 6 core tables must be present.
         for &expected in EXPECTED_TABLES {
             assert!(
-                table_names.contains(&expected.to_string()),
+                table_names.iter().any(|item| item == expected),
                 "table '{expected}' must exist after ensure_schema"
             );
         }

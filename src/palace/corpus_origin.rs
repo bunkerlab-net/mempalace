@@ -925,11 +925,14 @@ mod tests {
         let samples = text_samples(&["some corpus text"]);
         let result = detect_origin_llm(&samples, &provider);
         assert!(
-            !result.agent_persona_names.contains(&"Alice".to_string()),
+            !result
+                .agent_persona_names
+                .iter()
+                .any(|item| item == "Alice"),
             "user name must be removed from persona list (case-insensitive)"
         );
         assert!(
-            result.agent_persona_names.contains(&"Echo".to_string()),
+            result.agent_persona_names.iter().any(|item| item == "Echo"),
             "other personas must be preserved"
         );
     }

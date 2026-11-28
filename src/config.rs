@@ -1364,7 +1364,7 @@ rooms:
         assert_eq!(config.wing, "my_project");
         assert_eq!(config.rooms.len(), 2);
         assert_eq!(config.rooms[0].name, "backend");
-        assert!(config.rooms[0].keywords.contains(&"api".to_string()));
+        assert!(config.rooms[0].keywords.iter().any(|item| item == "api"));
 
         // Serialize back and deserialize to verify round-trip.
         let serialized = serde_yaml::to_string(&config).expect("serialize yaml");
