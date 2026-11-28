@@ -115,7 +115,7 @@ pub struct PersonEntry {
 pub fn run(directory: &Path) -> Result<()> {
     println!("\n  Welcome to MemPalace! Let's set up your palace.\n");
 
-    let mut reader = std::io::BufReader::new(std::io::stdin());
+    let mut reader = std::io::stdin().lock();
 
     let mode = onboarding_ask_mode(&mut reader)?;
     let people = onboarding_ask_people(&mode, &mut reader)?;

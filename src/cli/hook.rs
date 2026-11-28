@@ -1214,7 +1214,8 @@ mod tests {
         // "database" and "migration" should both appear in top themes.
         assert_ne!(themes, [] as [String; 0]);
         assert!(
-            themes.contains(&"database".to_string()) || themes.contains(&"migration".to_string())
+            themes.iter().any(|item| item == "database")
+                || themes.iter().any(|item| item == "migration")
         );
         assert!(themes.len() <= THEMES_MAX);
     }

@@ -1012,8 +1012,8 @@ mod tests {
             .iter()
             .find(|r| r.room == "backend" && r.hop == 1)
             .expect("backend at hop 1");
-        assert!(hop1.wings.contains(&"proj_a".to_string()));
-        assert!(hop1.wings.contains(&"proj_b".to_string()));
+        assert!(hop1.wings.iter().any(|item| item == "proj_a"));
+        assert!(hop1.wings.iter().any(|item| item == "proj_b"));
         assert_eq!(hop1.connected_via, Some(vec!["proj_a".to_string()]));
 
         // Verify hop 2: database reached via shared proj_b wing.
@@ -1021,7 +1021,7 @@ mod tests {
             .iter()
             .find(|r| r.room == "database" && r.hop == 2)
             .expect("database at hop 2");
-        assert!(hop2.wings.contains(&"proj_b".to_string()));
+        assert!(hop2.wings.iter().any(|item| item == "proj_b"));
         assert_eq!(hop2.connected_via, Some(vec!["proj_b".to_string()]));
     }
 

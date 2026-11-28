@@ -187,10 +187,10 @@ mod tests {
     #[test]
     fn tokenize_splits_and_lowercases() {
         let tokens = tokenize("Hello World! Rust_lang programming");
-        assert!(tokens.contains(&"hello".to_string()));
-        assert!(tokens.contains(&"world".to_string()));
-        assert!(tokens.contains(&"rust_lang".to_string()));
-        assert!(tokens.contains(&"programming".to_string()));
+        assert!(tokens.iter().any(|item| item == "hello"));
+        assert!(tokens.iter().any(|item| item == "world"));
+        assert!(tokens.iter().any(|item| item == "rust_lang"));
+        assert!(tokens.iter().any(|item| item == "programming"));
     }
 
     #[test]
@@ -209,8 +209,8 @@ mod tests {
     #[test]
     fn tokenize_preserves_underscores() {
         let tokens = tokenize("my_variable another_one");
-        assert!(tokens.contains(&"my_variable".to_string()));
-        assert!(tokens.contains(&"another_one".to_string()));
+        assert!(tokens.iter().any(|item| item == "my_variable"));
+        assert!(tokens.iter().any(|item| item == "another_one"));
     }
 
     #[test]

@@ -860,9 +860,9 @@ mod tests {
     #[test]
     fn tokenize_query_basic() {
         let tokens = tokenize_query("rust programming language");
-        assert!(tokens.contains(&"rust".to_string()));
-        assert!(tokens.contains(&"programming".to_string()));
-        assert!(tokens.contains(&"language".to_string()));
+        assert!(tokens.iter().any(|item| item == "rust"));
+        assert!(tokens.iter().any(|item| item == "programming"));
+        assert!(tokens.iter().any(|item| item == "language"));
     }
 
     #[test]
@@ -880,10 +880,10 @@ mod tests {
     #[test]
     fn tokenize_query_mixed_content_and_stop_words() {
         let tokens = tokenize_query("the quick brown fox");
-        assert!(!tokens.contains(&"the".to_string()));
-        assert!(tokens.contains(&"quick".to_string()));
-        assert!(tokens.contains(&"brown".to_string()));
-        assert!(tokens.contains(&"fox".to_string()));
+        assert!(!tokens.iter().any(|item| item == "the"));
+        assert!(tokens.iter().any(|item| item == "quick"));
+        assert!(tokens.iter().any(|item| item == "brown"));
+        assert!(tokens.iter().any(|item| item == "fox"));
     }
 
     #[test]

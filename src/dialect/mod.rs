@@ -668,15 +668,15 @@ mod tests {
     #[test]
     fn test_detect_emotions() {
         let emotions = detect_emotions("I'm really excited but also worried about the deadline");
-        assert!(emotions.contains(&"excite".to_string()));
-        assert!(emotions.contains(&"anx".to_string()));
+        assert!(emotions.iter().any(|item| item == "excite"));
+        assert!(emotions.iter().any(|item| item == "anx"));
     }
 
     #[test]
     fn test_detect_flags() {
         let flags = detect_flags("We decided to switch because the old API was too slow");
-        assert!(flags.contains(&"DECISION".to_string()));
-        assert!(flags.contains(&"TECHNICAL".to_string()));
+        assert!(flags.iter().any(|item| item == "DECISION"));
+        assert!(flags.iter().any(|item| item == "TECHNICAL"));
     }
 
     #[test]
@@ -686,8 +686,8 @@ mod tests {
         entities.insert("Bob".to_string(), "BOB".to_string());
         let dialect = Dialect::new(&entities);
         let found = dialect.detect_entities("Alice told Bob about the new architecture");
-        assert!(found.contains(&"ALC".to_string()));
-        assert!(found.contains(&"BOB".to_string()));
+        assert!(found.iter().any(|item| item == "ALC"));
+        assert!(found.iter().any(|item| item == "BOB"));
     }
 
     #[test]
@@ -1029,7 +1029,7 @@ mod tests {
             "fallback entity detection must find capitalized names after position 0"
         );
         assert!(
-            found.contains(&"ALI".to_string()),
+            found.iter().any(|item| item == "ALI"),
             "fallback must produce the 3-char uppercase code for Alice"
         );
     }
@@ -1097,12 +1097,12 @@ mod tests {
         );
         // "excite" is the emotion (not empty, lowercase-leading).
         assert!(
-            decoded.emotions.contains(&"excite".to_string()),
+            decoded.emotions.iter().any(|item| item == "excite"),
             "emotion 'excite' must be decoded correctly after the empty segment"
         );
         // Entities must be decoded from "ALC".
         assert!(
-            decoded.entities.contains(&"ALC".to_string()),
+            decoded.entities.iter().any(|item| item == "ALC"),
             "entity 'ALC' must be decoded from the non-??? entity segment"
         );
     }
@@ -1125,7 +1125,7 @@ mod tests {
             "entities vec must be non-empty when real entity codes are present"
         );
         assert!(
-            decoded.entities.contains(&"ALC".to_string()),
+            decoded.entities.iter().any(|item| item == "ALC"),
             "ALC code must appear in decoded entities"
         );
     }

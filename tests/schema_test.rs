@@ -94,11 +94,11 @@ async fn test_schema_creation() {
         );
     }
 
-    assert!(tables.contains(&"drawers".to_string()));
-    assert!(tables.contains(&"drawer_words".to_string()));
-    assert!(tables.contains(&"entities".to_string()));
-    assert!(tables.contains(&"triples".to_string()));
-    assert!(tables.contains(&"compressed".to_string()));
+    assert!(tables.iter().any(|item| item == "drawers"));
+    assert!(tables.iter().any(|item| item == "drawer_words"));
+    assert!(tables.iter().any(|item| item == "entities"));
+    assert!(tables.iter().any(|item| item == "triples"));
+    assert!(tables.iter().any(|item| item == "compressed"));
 
     println!("All tables created: {tables:?}");
 }

@@ -399,7 +399,7 @@ mod tests {
         let json = r#"{"topics": ["Rust", "memory"], "quotes": ["Alice said hi"], "summary": "About Rust."}"#;
         let output = regenerate_closets_parse_response(json);
         assert_eq!(output.topics.len(), 2);
-        assert!(output.topics.contains(&"Rust".to_string()));
+        assert!(output.topics.iter().any(|item| item == "Rust"));
         assert_eq!(output.quotes.len(), 1);
         assert_eq!(output.summary, "About Rust.");
     }

@@ -175,11 +175,11 @@ fn scan_respects_gitignore() {
         .collect();
 
     assert!(
-        names.contains(&"visible.txt".to_string()),
+        names.iter().any(|item| item == "visible.txt"),
         "non-ignored file should be found"
     );
     assert!(
-        !names.contains(&"secret.rs".to_string()),
+        !names.iter().any(|item| item == "secret.rs"),
         "gitignored file should be excluded"
     );
 }

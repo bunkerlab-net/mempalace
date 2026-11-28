@@ -1975,12 +1975,12 @@ mod tests {
             let loaded = crate::config::MempalaceConfig::load()
                 .expect("config must load after persist_lang");
             assert!(
-                loaded.entity_languages.contains(&"de".to_string()),
+                loaded.entity_languages.iter().any(|item| item == "de"),
                 "entity_languages must contain de"
             );
             // Pair assertion: fr must also be present.
             assert!(
-                loaded.entity_languages.contains(&"fr".to_string()),
+                loaded.entity_languages.iter().any(|item| item == "fr"),
                 "entity_languages must contain fr"
             );
         });

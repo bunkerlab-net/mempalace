@@ -1553,7 +1553,11 @@ mod tests {
                 .expect("seed must succeed");
         });
         assert!(
-            registry.data.ambiguous_flags.contains(&"may".to_string()),
+            registry
+                .data
+                .ambiguous_flags
+                .iter()
+                .any(|item| item == "may"),
             "May must be flagged as ambiguous"
         );
     }
@@ -1691,7 +1695,7 @@ mod tests {
         });
         let found = registry.extract_people_from_query("What did Jordan say about the project?");
         assert!(
-            found.contains(&"Jordan".to_string()),
+            found.iter().any(|item| item == "Jordan"),
             "Jordan must be found in query"
         );
     }
@@ -2180,7 +2184,11 @@ mod tests {
             "Grace must be in registry"
         );
         assert!(
-            registry.data.ambiguous_flags.contains(&"grace".to_string()),
+            registry
+                .data
+                .ambiguous_flags
+                .iter()
+                .any(|item| item == "grace"),
             "Grace is a common English word and must be flagged as ambiguous"
         );
     }
@@ -2291,7 +2299,7 @@ mod tests {
         // "have you ever" — concept pattern fires; Ever must NOT be returned.
         let found = registry.extract_people_from_query("have you ever tried this approach?");
         assert!(
-            !found.contains(&"Ever".to_string()),
+            !found.iter().any(|item| item == "Ever"),
             "concept-resolved ambiguous name must not appear in query results"
         );
         assert!(
@@ -2355,7 +2363,7 @@ mod tests {
         };
         let new_names = registry.learn_from_text_process(vec![candidate], 0.7);
         assert!(
-            new_names.contains(&"Korinna".to_string()),
+            new_names.iter().any(|item| item == "Korinna"),
             "Korinna must be returned as a new name"
         );
         assert!(
@@ -2436,11 +2444,15 @@ mod tests {
         };
         let new_names = registry.learn_from_text_process(vec![candidate], 0.5);
         assert!(
-            new_names.contains(&"Grace".to_string()),
+            new_names.iter().any(|item| item == "Grace"),
             "Grace must be returned as a new name"
         );
         assert!(
-            registry.data.ambiguous_flags.contains(&"grace".to_string()),
+            registry
+                .data
+                .ambiguous_flags
+                .iter()
+                .any(|item| item == "grace"),
             "Grace (a common English word) must be added to ambiguous_flags"
         );
     }
