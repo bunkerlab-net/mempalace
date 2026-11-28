@@ -39,7 +39,6 @@ serde = { version = "1", default-features = false, features = [
   "std",
 ] }
 serde_json = { version = "1", default-features = false, features = ["std"] }
-serde_yaml = { version = "0.9", default-features = false }
 sha2 = { version = "0.11", default-features = false }
 thiserror = { version = "2", default-features = false, features = ["std"] }
 tokio = { version = "1", default-features = false, features = [
@@ -59,6 +58,7 @@ ureq = { version = "3", default-features = false, features = [
   "json",
 ] }
 uuid = { version = "1", default-features = false, features = ["v4"] }
+yaml_serde = { version = "0.10", default-features = false, features = ["std"] }
 
 # Not used directly. `turso_core` depends on `branches` with default features
 # off, and on nightly that path calls `core::intrinsics::abort`, which nightly

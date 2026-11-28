@@ -665,7 +665,7 @@ impl ProjectConfig {
             return Err(Error::ConfigNotFound(path.to_path_buf()));
         }
         let data = std::fs::read_to_string(path)?;
-        let config: Self = serde_yaml::from_str(&data)?;
+        let config: Self = yaml_serde::from_str(&data)?;
         Ok(config)
     }
 }
@@ -1360,16 +1360,16 @@ rooms:
     description: UI code
     keywords: []
 ";
-        let config: ProjectConfig = serde_yaml::from_str(yaml).expect("parse yaml");
+        let config: ProjectConfig = yaml_serde::from_str(yaml).expect("parse yaml");
         assert_eq!(config.wing, "my_project");
         assert_eq!(config.rooms.len(), 2);
         assert_eq!(config.rooms[0].name, "backend");
         assert!(config.rooms[0].keywords.iter().any(|item| item == "api"));
 
         // Serialize back and deserialize to verify round-trip.
-        let serialized = serde_yaml::to_string(&config).expect("serialize yaml");
+        let serialized = yaml_serde::to_string(&config).expect("serialize yaml");
         let config_roundtrip: ProjectConfig =
-            serde_yaml::from_str(&serialized).expect("parse roundtrip yaml");
+            yaml_serde::from_str(&serialized).expect("parse roundtrip yaml");
         assert_eq!(config.wing, config_roundtrip.wing);
         assert_eq!(config.rooms.len(), config_roundtrip.rooms.len());
         for (orig, rt) in config.rooms.iter().zip(config_roundtrip.rooms.iter()) {

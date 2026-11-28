@@ -589,7 +589,7 @@ fn run_write_config(wing_name: &str, rooms: Vec<RoomConfig>, directory: &Path) -
         rooms,
     };
     let config_path = directory.join("mempalace.yaml");
-    let yaml = serde_yaml::to_string(&config).map_err(crate::error::Error::Yaml)?;
+    let yaml = yaml_serde::to_string(&config).map_err(crate::error::Error::Yaml)?;
     std::fs::write(&config_path, &yaml)?;
 
     // Pair assertion: config must exist after write.
