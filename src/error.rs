@@ -42,7 +42,7 @@ pub enum Error {
     Json(#[from] serde_json::Error),
 
     #[error("yaml error: {0}")]
-    Yaml(#[from] serde_yaml::Error),
+    Yaml(#[from] yaml_serde::Error),
 
     /// TOML parse error from manifest files (Cargo.toml, pyproject.toml).
     #[error("toml parse error: {0}")]
