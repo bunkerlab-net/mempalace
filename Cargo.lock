@@ -247,6 +247,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "branches"
+version = "0.5.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "51c82644050cf88ebc2708889f6e609a908226d0d4d4684ca94c3cd60e62a57d"
+
+[[package]]
 name = "bstr"
 version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1383,7 +1389,7 @@ dependencies = [
 name = "mempalace"
 version = "3.3.5"
 dependencies = [
- "branches",
+ "branches 0.5.2",
  "chrono",
  "clap",
  "ignore",
@@ -2469,7 +2475,7 @@ dependencies = [
  "aristo",
  "bigdecimal",
  "bitflags",
- "branches",
+ "branches 0.4.6",
  "bumpalo",
  "bytemuck",
  "cfg_aliases",
